@@ -38,6 +38,20 @@
             margin-left: 0;
         }
         
+        #wave-bg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        nav, section, footer {
+            position: relative;
+            z-index: 1;
+        }
+
         .audio-wave {
             position: relative;
             height: 40px;
@@ -108,6 +122,7 @@
 
 </head>
 <body class="bg-[#0B0B14] text-gray-100">
+    <canvas id="wave-bg" aria-hidden="true"></canvas>
     <!-- Navigation -->
     <nav class="bg-[#0B0B14] shadow-md fixed w-full z-10 border-b border-white/10">
         <div class="max-w-6xl mx-auto px-4">
@@ -178,7 +193,7 @@
     </section>
 
     <!-- Portfolio Section -->
-    <section id="portfolio" class="py-20 px-4 bg-[#0B0B14]">
+    <section id="portfolio" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold text-center mb-12">Portfólio de Áudios</h2>
             
@@ -316,7 +331,7 @@
     </section>
 
     <!-- Videos Section -->
-    <section id="videos" class="py-20 px-4 bg-[#12121F]">
+    <section id="videos" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold text-center mb-12">Vídeos - Música e Comunicação</h2>
             
@@ -381,7 +396,7 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 px-4 bg-[#0B0B14]">
+    <section id="about" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold text-center mb-12">Sobre Mim</h2>
             
@@ -451,7 +466,7 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4 bg-[#12121F]">
+    <section id="contact" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold mb-12">Contato</h2>
             <div class="flex flex-col md:flex-row">
@@ -551,7 +566,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-black text-white py-8 px-4">
+    <footer class="text-white py-8 px-4">
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0">
@@ -676,6 +691,70 @@
                 }
             });
         });
+    </script>
+<script>
+    // Onda de áudio sutil com glitch, reage à rolagem da página.
+    (function () {
+        var canvas = document.getElementById('wave-bg');
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext('2d');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var W = 0, H = 0, bars = [];
+        function buildBars() {
+            bars = [];
+            for (var x = 0; x < W; x += 14) bars.push({ x: x, w: 3 });
+        }
+        function resize() {
+            W = window.innerWidth; H = window.innerHeight;
+            canvas.width = Math.floor(W * dpr);
+            canvas.height = Math.floor(H * dpr);
+            canvas.style.width = W + 'px';
+            canvas.style.height = H + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            buildBars();
+        }
+        var lastY = window.scrollY || 0, velocity = 0;
+        var glitchUntil = 0, nextGlitch = 0;
+        function frame(now) {
+            var y = window.scrollY || 0;
+            velocity = velocity * 0.9 + Math.min(Math.abs(y - lastY), 60) * 0.1;
+            lastY = y;
+            var t = now / 1000;
+            var phase = y * 0.0022 + (reduced ? 0 : t * 0.6);
+            ctx.clearRect(0, 0, W, H);
+            var midY = H * 0.5;
+            var glitching = now < glitchUntil;
+            if (!glitching && now > nextGlitch) {
+                glitchUntil = now + 140;
+                nextGlitch = now + 2200 + Math.random() * 2600;
+            }
+            for (var i = 0; i < bars.length; i++) {
+                var b = bars[i];
+                var s = Math.sin(i * 0.32 + phase) * 0.6 + Math.sin(i * 0.11 - phase * 0.7) * 0.4;
+                var amp = 26 + Math.min(velocity * 1.2, 46) + Math.sin(y * 0.001 + i * 0.05) * 10;
+                var h = Math.max(4, Math.abs(s) * amp);
+                var alpha = 0.07 + Math.abs(s) * 0.13;
+                var color = '0, 229, 255';
+                var dx = 0;
+                if (glitching && Math.random() < 0.12) {
+                    color = Math.random() < 0.5 ? '255, 51, 85' : '0, 229, 255';
+                    dx = (Math.random() - 0.5) * 8;
+                    alpha = Math.min(alpha + 0.14, 0.35);
+                }
+                ctx.fillStyle = 'rgba(' + color + ',' + alpha.toFixed(3) + ')';
+                ctx.fillRect(b.x + dx, midY - h / 2, b.w, h);
+            }
+            if (!reduced) requestAnimationFrame(frame);
+        }
+        window.addEventListener('resize', resize);
+        window.addEventListener('scroll', function () {
+            if (reduced) frame(performance.now());
+        }, { passive: true });
+        resize();
+        if (reduced) frame(performance.now());
+        else requestAnimationFrame(frame);
+    })();
     </script>
 </body>
 </html>
