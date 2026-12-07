@@ -183,11 +183,12 @@
             <h2 class="text-3xl font-bold text-center mb-12">Portfólio de Áudios</h2>
             
             <!-- Audio Categories -->
-            <div class="flex flex-wrap justify-center mb-8" style="display: none">
+            <div class="flex flex-wrap justify-center mb-8">
                 <button class="category-btn active px-4 py-2 mx-2 mb-2 bg-[#FF3355] text-white rounded-md" data-category="all">Todos</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="commercial">Comerciais</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="narration">Narrações</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="podcast">Podcasts</button>
+                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="commercial">Comercial</button>
+                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="institutional">Institucional</button>
+                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="narration">Narração</button>
+                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="podcast">Podcast</button>
             </div>
 
                 <!-- Narration 1 -->
@@ -277,8 +278,8 @@
                     </div>
                 </div>
                 
-                <!-- Narration 3 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
+                <!-- Institutional 1 -->
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="institutional">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Locução Institucional</h3>
                         <p class="text-gray-400 mb-4">Locução para campanha Institucional da Faculdade Univiçosa.</p>
@@ -294,8 +295,8 @@
                     </div>
                 </div>
                 
-                <!-- Podcast 2 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="podcast">
+                <!-- Commercial 3 -->
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="commercial">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Locução Comercial</h3>
                         <p class="text-gray-400 mb-4">Locução para campanha da Empresa Microbiota Brasil.</p>
@@ -609,11 +610,11 @@
             btn.addEventListener('click', () => {
                 // Remove active class from all buttons
                 categoryBtns.forEach(b => b.classList.remove('active', 'bg-[#FF3355]', 'text-white'));
-                categoryBtns.forEach(b => b.classList.add('bg-gray-200', 'hover:bg-[#2A2A40]'));
+                categoryBtns.forEach(b => b.classList.add('bg-[#1F1F30]', 'hover:bg-[#2A2A40]'));
                 
                 // Add active class to clicked button
                 btn.classList.add('active', 'bg-[#FF3355]', 'text-white');
-                btn.classList.remove('bg-gray-200', 'hover:bg-[#2A2A40]');
+                btn.classList.remove('bg-[#1F1F30]', 'hover:bg-[#2A2A40]');
                 
                 const category = btn.dataset.category;
                 
