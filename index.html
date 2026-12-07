@@ -17,6 +17,25 @@
         body {
             font-family: 'Montserrat', sans-serif;
             scroll-behavior: smooth;
+            background: linear-gradient(180deg, #0B0B14 0%, #12121F 50%, #0B0B14 100%);
+        }
+
+        .glitch-text {
+            text-shadow: 2px 0 #FF3355, -2px 0 #00E5FF;
+        }
+
+        section h2::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            margin: 16px auto 0;
+            background: linear-gradient(90deg, #FF3355, #00E5FF);
+            border-radius: 2px;
+        }
+
+        #contact h2::after {
+            margin-left: 0;
         }
         
         .audio-wave {
@@ -32,7 +51,7 @@
             height: 40px;
             width: 5px;
             margin: 0 2px;
-            background: linear-gradient(to top, #8B0000, #A52A2A);
+            background: linear-gradient(to top, #FF3355, #00E5FF);
             border-radius: 5px;
             animation: wave 1.5s infinite ease-in-out;
         }
@@ -55,7 +74,7 @@
         
         .audio-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 229, 255, 0.12);
         }
         
         .video-thumbnail {
@@ -73,7 +92,7 @@
         
         .video-thumbnail:hover .play-icon {
             transform: scale(1.2);
-            color: #8B0000;
+            color: #FF3355;
         }
     </style>
     
@@ -88,26 +107,26 @@
 </script>
 
 </head>
-<body class="bg-gray-30 text-gray-800">
+<body class="bg-[#0B0B14] text-gray-100">
     <!-- Navigation -->
-    <nav class="bg-white shadow-md fixed w-full z-10">
+    <nav class="bg-[#0B0B14] shadow-md fixed w-full z-10 border-b border-white/10">
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center h-16">
                 <div class="flex-shrink-0">
-                    <span class="text-xl font-bold text-gray-800">TIM GOUVEIA</span>
+                    <span class="text-xl font-bold text-white">TIM GOUVEIA</span>
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#home" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100">Início</a>
-                        <a href="#portfolio" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100">Portfólio</a>
-                        <a href="#videos" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100">Vídeos</a>
-                        <a href="#about" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100">Sobre</a>
-                        <a href="#contact" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100">Contato</a>
-                        <a href="#contact" class="ml-2 bg-red-800 hover:bg-red-900 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-300">Orçamento</a>
+                        <a href="#home" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Início</a>
+                        <a href="#portfolio" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Portfólio</a>
+                        <a href="#videos" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Vídeos</a>
+                        <a href="#about" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Sobre</a>
+                        <a href="#contact" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Contato</a>
+                        <a href="#contact" class="ml-2 bg-[#FF3355] hover:bg-[#D12A47] text-white px-4 py-2 rounded-md text-sm font-medium transition duration-300">Orçamento</a>
                     </div>
                 </div>
                 <div class="md:hidden">
-                    <button id="menu-btn" class="text-gray-800 hover:text-gray-600 focus:outline-none">
+                    <button id="menu-btn" class="text-gray-100 hover:text-white focus:outline-none">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -116,14 +135,14 @@
             </div>
         </div>
         <!-- Mobile menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white">
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0B0B14]">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Início</a>
-                <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Portfólio</a>
-                <a href="#videos" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Vídeos</a>
-                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Sobre</a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100">Contato</a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium bg-red-800 text-white">Orçamento</a>
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Início</a>
+                <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Portfólio</a>
+                <a href="#videos" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Vídeos</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Sobre</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Contato</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium bg-[#FF3355] text-white">Orçamento</a>
             </div>
         </div>
     </nav>
@@ -132,7 +151,7 @@
     <section id="home" class="hero-bg text-white pt-32 pb-20 px-4 md:px-0">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center">
             <div class="md:w-1/2 mb-10 md:mb-0">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4">Olá, eu sou <span class="text-orange-500">Tim Gouveia</span></h1>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Olá, eu sou <span class="text-[#00E5FF] glitch-text">Tim Gouveia</span></h1>
                 <p class="text-xl mb-8">Locutor profissional com mais de 15 anos de experiência. Faço locuções comerciais, podcasts e cursos EAD. Tenho certificado de locutor pela SR - Escola de Locução</p>
                 <div class="audio-wave mb-8">
                     <div class="wave"></div>
@@ -142,16 +161,16 @@
                     <div class="wave"></div>
                 </div>
                    <a href="https://open.spotify.com/show/434dJ0v2iNwoamm1MXu5t3" target="_blank" rel="noopener noreferrer" 
-                   class="ml-4 bg-orange-500 hover:bg-orange-500 text-white px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center">
+                   class="ml-4 bg-[#00E5FF] hover:bg-[#00B8CC] text-[#0B0B14] px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center">
                     <i class="fab fa-spotify mr-2"></i> Podcast no Spotify
                 </a>
-                <button id="commercial-btn" class="ml-4 bg-gray-700 hover:bg-gray-800 text-white px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center">
+                <button id="commercial-btn" class="ml-4 bg-[#1F1F30] hover:bg-[#2A2A40] text-white px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center">
                     <i class="fas fa-play mr-2"></i> Apresentação pessoal
                 </button>
                 <audio id="commercial-sample" src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/APRESENTACAO_FINAL.mp3"></audio>
             </div>
             <div class="md:w-1/2 flex justify-center">
-                <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-red-800 shadow-xl">
+                <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-[#FF3355] shadow-xl">
                     <img src="https://raw.githubusercontent.com/TimGouveia/portfolio/refs/heads/main/fotos/FOTO_TIM06.webp" alt="Tim Gouveia" class="w-full h-full object-cover">
                 </div>
             </div>
@@ -159,29 +178,29 @@
     </section>
 
     <!-- Portfolio Section -->
-    <section id="portfolio" class="py-20 px-4 bg-white">
+    <section id="portfolio" class="py-20 px-4 bg-[#0B0B14]">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold text-center mb-12">Portfólio de Áudios</h2>
             
             <!-- Audio Categories -->
             <div class="flex flex-wrap justify-center mb-8" style="display: none">
-                <button class="category-btn active px-4 py-2 mx-2 mb-2 bg-red-800 text-white rounded-md" data-category="all">Todos</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-gray-200 hover:bg-gray-300 rounded-md" data-category="commercial">Comerciais</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-gray-200 hover:bg-gray-300 rounded-md" data-category="narration">Narrações</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-gray-200 hover:bg-gray-300 rounded-md" data-category="podcast">Podcasts</button>
+                <button class="category-btn active px-4 py-2 mx-2 mb-2 bg-[#FF3355] text-white rounded-md" data-category="all">Todos</button>
+                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="commercial">Comerciais</button>
+                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="narration">Narrações</button>
+                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="podcast">Podcasts</button>
             </div>
 
                 <!-- Narration 1 -->
-                <div class="audio-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Narração para Teatro</h3>
-                        <p class="text-gray-600 mb-4">Locução para a introdução da peça "Terra" - Teatro.</p>
+                        <p class="text-gray-400 mb-4">Locução para a introdução da peça "Terra" - Teatro.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/SOL_PECA_TERRA_.mp3" type="audio/mpeg">
                                 Seu navegador não suporta o elemento de áudio.
                             </audio>
-                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/SOL_PECA_TERRA_.mp3" download class="ml-2 text-red-800 hover:text-red-900">
+                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/SOL_PECA_TERRA_.mp3" download class="ml-2 text-[#FF3355] hover:text-[#FF5C73]">
                                 <i class="fas fa-download text-xl"></i>
                             </a>
                         </div>
@@ -191,16 +210,16 @@
             <!-- Audio Samples -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <!-- Commercial 1 -->
-                <div class="audio-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="commercial">
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="commercial">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Locução Comercial</h3>
-                        <p class="text-gray-600 mb-4">Locução para campanha ficcional de imobiliária - redes sociais.</p>
+                        <p class="text-gray-400 mb-4">Locução para campanha ficcional de imobiliária - redes sociais.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_COLOQUIAL_COM_TRILHA.mp3" type="audio/mpeg">
                                 Seu navegador não suporta o elemento de áudio.
                             </audio>
-                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_COLOQUIAL_COM_TRILHA.mp3" download class="ml-2 text-red-800 hover:text-red-900">
+                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_COLOQUIAL_COM_TRILHA.mp3" download class="ml-2 text-[#FF3355] hover:text-[#FF5C73]">
                                 <i class="fas fa-download text-xl"></i>
                             </a>
                         </div>
@@ -208,16 +227,16 @@
                 </div>
                 
                 <!-- Narration 2 -->
-                <div class="audio-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Locução Standard</h3>
-                        <p class="text-gray-600 mb-4">Locução para campanha ficcional de banco - rádio.</p>
+                        <p class="text-gray-400 mb-4">Locução para campanha ficcional de banco - rádio.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_STANDARD_COM_TRILHA.mp3" type="audio/mpeg">
                                 Seu navegador não suporta o elemento de áudio.
                             </audio>
-                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_STANDARD_COM_TRILHA.mp3" download class="ml-2 text-red-800 hover:text-red-900">
+                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_STANDARD_COM_TRILHA.mp3" download class="ml-2 text-[#FF3355] hover:text-[#FF5C73]">
                                 <i class="fas fa-download text-xl"></i>
                             </a>
                         </div>
@@ -225,16 +244,16 @@
                 </div>
                 
                 <!-- Podcast 1 -->
-                <div class="audio-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="podcast">
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="podcast">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Podcast - Entretenimento</h3>
-                        <p class="text-gray-600 mb-4">Trecho do Podcast Audiovisualizando - The Last of Us S02E01.</p>
+                        <p class="text-gray-400 mb-4">Trecho do Podcast Audiovisualizando - The Last of Us S02E01.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/AUDIOVISUALIZANDO_S02E01.mp3" type="audio/mpeg">
                                 Seu navegador não suporta o elemento de áudio.
                             </audio>
-                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/AUDIOVISUALIZANDO_S02E01.mp3" download class="ml-2 text-red-800 hover:text-red-900">
+                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/AUDIOVISUALIZANDO_S02E01.mp3" download class="ml-2 text-[#FF3355] hover:text-[#FF5C73]">
                                 <i class="fas fa-download text-xl"></i>
                             </a>
                         </div>
@@ -242,16 +261,16 @@
                 </div>
                 
                 <!-- Commercial 2 -->
-                <div class="audio-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="commercial">
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="commercial">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Locução Varejo</h3>
-                        <p class="text-gray-600 mb-4">Locução para campanha ficcional de loja de Eletrodomésticos.</p>
+                        <p class="text-gray-400 mb-4">Locução para campanha ficcional de loja de Eletrodomésticos.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_VAREJO_COM_TRILHA.mp3" type="audio/mpeg">
                                 Seu navegador não suporta o elemento de áudio.
                             </audio>
-                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_VAREJO_COM_TRILHA.mp3" download class="ml-2 text-red-800 hover:text-red-900">
+                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_VAREJO_COM_TRILHA.mp3" download class="ml-2 text-[#FF3355] hover:text-[#FF5C73]">
                                 <i class="fas fa-download text-xl"></i>
                             </a>
                         </div>
@@ -259,16 +278,16 @@
                 </div>
                 
                 <!-- Narration 3 -->
-                <div class="audio-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Locução Institucional</h3>
-                        <p class="text-gray-600 mb-4">Locução para campanha Institucional da Faculdade Univiçosa.</p>
+                        <p class="text-gray-400 mb-4">Locução para campanha Institucional da Faculdade Univiçosa.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/UNIVICOSA_COM_TRATAMENTO.mp3" type="audio/mpeg">
                                 Seu navegador não suporta o elemento de áudio.
                             </audio>
-                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/UNIVICOSA_COM_TRATAMENTO.mp3" download class="ml-2 text-red-800 hover:text-red-900">
+                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/UNIVICOSA_COM_TRATAMENTO.mp3" download class="ml-2 text-[#FF3355] hover:text-[#FF5C73]">
                                 <i class="fas fa-download text-xl"></i>
                             </a>
                         </div>
@@ -276,16 +295,16 @@
                 </div>
                 
                 <!-- Podcast 2 -->
-                <div class="audio-card bg-gray-50 rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="podcast">
+                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="podcast">
                     <div class="p-4">
                         <h3 class="text-xl font-semibold mb-2">Locução Comercial</h3>
-                        <p class="text-gray-600 mb-4">Locução para campanha da Empresa Microbiota Brasil.</p>
+                        <p class="text-gray-400 mb-4">Locução para campanha da Empresa Microbiota Brasil.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/MICROBIOTA_BRASIL.mp3" type="audio/mpeg">
                                 Seu navegador não suporta o elemento de áudio.
                             </audio>
-                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/MICROBIOTA_BRASIL.mp3" download class="ml-2 text-red-800 hover:text-red-900">
+                            <a href="https://raw.githubusercontent.com/TimGouveia/portfolio/main/MICROBIOTA_BRASIL.mp3" download class="ml-2 text-[#FF3355] hover:text-[#FF5C73]">
                                 <i class="fas fa-download text-xl"></i>
                             </a>
                         </div>
@@ -296,56 +315,56 @@
     </section>
 
     <!-- Videos Section -->
-    <section id="videos" class="py-20 px-4 bg-gray-50">
+    <section id="videos" class="py-20 px-4 bg-[#12121F]">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold text-center mb-12">Vídeos - Música e Comunicação</h2>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Video 1 -->
-                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-white">
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-[#161624]">
                     <div class="relative">
                         <img src="https://i.ytimg.com/vi/E6Xvz6nUNec/hqdefault.jpg" alt="Video 1" class="w-full h-48 object-cover">
                         <a href="https://youtu.be/E6Xvz6nUNec?si=GU3vQug0KeqTb-oB" target="_blank" class="absolute inset-0 flex items-center justify-center">
-                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-red-800">
+                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-[#FF3355]">
                                 <i class="fas fa-play text-2xl"></i>
                             </div>
                         </a>
                     </div>
                     <div class="p-4">
                         <h3 class="text-lg font-semibold mb-2">Experiência em canto</h3>
-                        <p class="text-gray-600">Onde anda você, de Hermano Silva e Vinícius de Moraes.</p>
+                        <p class="text-gray-400">Onde anda você, de Hermano Silva e Vinícius de Moraes.</p>
                     </div>
                 </div>
                 
                 <!-- Video 2 -->
-                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-white">
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-[#161624]">
                     <div class="relative">
                         <img src="https://i.ytimg.com/vi/LOCsX15wLZo/hqdefault.jpg" alt="Video 2" class="w-full h-48 object-cover">
                         <a href="https://www.instagram.com/reel/Cu15SuQOZ3bV8Fzy2_8TcMr9dGc-Q59es--s_Y0/" target="_blank" class="absolute inset-0 flex items-center justify-center">
-                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-red-800">
+                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-[#FF3355]">
                                 <i class="fas fa-play text-2xl"></i>
                             </div>
                         </a>
                     </div>
                     <div class="p-4">
                         <h3 class="text-lg font-semibold mb-2">Chamada para TV</h3>
-                        <p class="text-gray-600">Semana do Fazendeiro - Universidade Federal de Viçosa.</p>
+                        <p class="text-gray-400">Semana do Fazendeiro - Universidade Federal de Viçosa.</p>
                     </div>
                 </div>
                 
                 <!-- Video 3 -->
-                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-white">
+                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-[#161624]">
                     <div class="relative">
                         <img src="https://i.ytimg.com/vi/RshNhNDGj5E/hqdefault.jpg" alt="Video 3" class="w-full h-48 object-cover">
                         <a href="https://youtu.be/RshNhNDGj5E" target="_blank" class="absolute inset-0 flex items-center justify-center">
-                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-red-800">
+                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-[#FF3355]">
                                 <i class="fas fa-play text-2xl"></i>
                             </div>
                         </a>
                     </div>
                     <div class="p-4">
                         <h3 class="text-lg font-semibold mb-2">Trio Lútica</h3>
-                        <p class="text-gray-600">Dear Prudence - Beatles (cover)</p>
+                        <p class="text-gray-400">Dear Prudence - Beatles (cover)</p>
                     </div>
                 </div>
                 
@@ -353,7 +372,7 @@
             </div>
             
             <div class="text-center mt-12">
-                <a href="https://www.youtube.com/@jtjcomufv" target="_blank" class="inline-flex items-center px-6 py-3 bg-red-800 hover:bg-red-900 text-white rounded-md font-medium transition duration-300">
+                <a href="https://www.youtube.com/@jtjcomufv" target="_blank" class="inline-flex items-center px-6 py-3 bg-[#FF3355] hover:bg-[#D12A47] text-white rounded-md font-medium transition duration-300">
                     <i class="fab fa-youtube mr-2"></i> Ver mais no YouTube
                 </a>
             </div>
@@ -361,13 +380,13 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-20 px-4 bg-white">
+    <section id="about" class="py-20 px-4 bg-[#0B0B14]">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold text-center mb-12">Sobre Mim</h2>
             
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
-                    <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-red-800 shadow-lg">
+                    <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-[#FF3355] shadow-lg">
                         <img src="https://github.com/TimGouveia/portfolio/blob/main/fotos/BONE_T1.webp?raw=true" alt="Tim Gouveia" class="w-full h-full object-cover">
                     </div>
                 </div>
@@ -382,43 +401,43 @@
                     </p>
                     
                     <div class="mb-8">
-                        <h3 class="text-xl font-semibold mb-4 text-red-800">Equipamentos e Configuração</h3>
+                        <h3 class="text-xl font-semibold mb-4 text-[#FF3355]">Equipamentos e Configuração</h3>
                         <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <li class="flex items-center">
-                                <i class="fas fa-microphone text-red-800 mr-2"></i>
+                                <i class="fas fa-microphone text-[#FF3355] mr-2"></i>
                                 <span>Microfone Behringer B2</span>
                             </li>
                             <li class="flex items-center">
-                                <i class="fas fa-microphone text-red-800 mr-2"></i>
+                                <i class="fas fa-microphone text-[#FF3355] mr-2"></i>
                                 <span>Microfone Shure SM58</span>
                             </li>
                             <li class="flex items-center">
-                                <i class="fas fa-sliders-h text-red-800 mr-2"></i>
+                                <i class="fas fa-sliders-h text-[#FF3355] mr-2"></i>
                                 <span>Interface de áudio Behringer UMC22</span>
                             </li>
                             <li class="flex items-center">
-                                <i class="fas fa-laptop text-red-800 mr-2"></i>
+                                <i class="fas fa-laptop text-[#FF3355] mr-2"></i>
                                 <span>Software Adobe Audition</span>
                             </li>
                         </ul>
                     </div>
                     
                     <div>
-                        <h3 class="text-xl font-semibold mb-4 text-red-800">Depoimentos</h3>
+                        <h3 class="text-xl font-semibold mb-4 text-[#FF3355]">Depoimentos</h3>
                         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
-                            <div class="bg-gray-50 p-4 rounded-lg flex items-start gap-4">
+                            <div class="bg-[#161624] p-4 rounded-lg flex items-start gap-4">
                                 <img src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/fotos/SARA.webp?raw=true"
                                     alt="Sara Brunelli"
-                                    class="w-16 h-16 rounded-lg object-cover border-2 border-red-500">
+                                    class="w-16 h-16 rounded-lg object-cover border-2 border-[#FF3355]">
                                 <div class="flex-1">
                                     <p class="italic mb-2">"A voz do Tim é muito agradável de ouvir. É um respiro bom no meio de tantas produções super aceleradas, mas sem ficar monótona. A dicção, entonação… tudo me prende de uma forma leve! Me sinto batendo um papo, mesmo só ouvindo. Já faz parte da rotina, toda semana 🥰"</p>
                                     <p class="font-semibold">— Sara Brunelli, jornalista de moda e consultora de estilo</p>
                             </div>
                         </div>
-                             <div class="bg-gray-50 p-4 rounded-lg flex items-start gap-4">
+                             <div class="bg-[#161624] p-4 rounded-lg flex items-start gap-4">
                                  <img src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/fotos/KITIM.webp?raw=true"
                                       alt="Marcos Kitim"
-                                      class="w-16 h-16 rounded-lg object-cover border-2 border-red-500">
+                                      class="w-16 h-16 rounded-lg object-cover border-2 border-[#FF3355]">
                                  <div class="flex-1">
                                       <p class="italic mb-2">"As locuções do Tim em nossos projetos foram impecáveis. A entonação e o ritmo transmitiram exatamente a mensagem desejada."</p>
                                       <p class="font-semibold">— Marcos Kitim, Videomaker</p>
@@ -431,24 +450,24 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4 bg-gray-50">
+    <section id="contact" class="py-20 px-4 bg-[#12121F]">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold mb-12">Contato</h2>
             <div class="flex flex-col md:flex-row">
                 <div class="md:w-1/2 md:pr-8 mb-10 md:mb-0">
                     <h3 class="text-xl font-semibold mb-6">Peça um orçamento</h3>
-                    <form id="contact-form" class="bg-white rounded-lg shadow-md p-6 space-y-4">
+                    <form id="contact-form" class="bg-[#161624] border border-white/10 rounded-lg shadow-md p-6 space-y-4">
                         <div>
                             <label for="contact-name" class="block text-sm font-medium mb-1">Nome</label>
-                            <input id="contact-name" name="name" type="text" required placeholder="Seu nome" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-800">
+                            <input id="contact-name" name="name" type="text" required placeholder="Seu nome" class="w-full bg-[#0F0F1A] text-gray-100 border border-gray-700 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#FF3355]">
                         </div>
                         <div>
                             <label for="contact-email" class="block text-sm font-medium mb-1">E-mail</label>
-                            <input id="contact-email" name="email" type="email" required placeholder="voce@email.com" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-800">
+                            <input id="contact-email" name="email" type="email" required placeholder="voce@email.com" class="w-full bg-[#0F0F1A] text-gray-100 border border-gray-700 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#FF3355]">
                         </div>
                         <div>
                             <label for="contact-type" class="block text-sm font-medium mb-1">Tipo de locução</label>
-                            <select id="contact-type" name="type" class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-800">
+                            <select id="contact-type" name="type" class="w-full bg-[#0F0F1A] text-gray-100 border border-gray-700 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#FF3355]">
                                 <option>Comercial</option>
                                 <option>Institucional</option>
                                 <option>Narração</option>
@@ -459,12 +478,12 @@
                         </div>
                         <div>
                             <label for="contact-message" class="block text-sm font-medium mb-1">Sobre o projeto</label>
-                            <textarea id="contact-message" name="message" rows="4" required placeholder="Conte sobre o projeto: onde a locução vai ao ar, prazo, duração..." class="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-red-800"></textarea>
+                            <textarea id="contact-message" name="message" rows="4" required placeholder="Conte sobre o projeto: onde a locução vai ao ar, prazo, duração..." class="w-full bg-[#0F0F1A] text-gray-100 border border-gray-700 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#FF3355]"></textarea>
                         </div>
-                        <button type="submit" class="w-full bg-red-800 hover:bg-red-900 text-white px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center justify-center">
+                        <button type="submit" class="w-full bg-[#FF3355] hover:bg-[#D12A47] text-white px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center justify-center">
                             <i class="fab fa-whatsapp mr-2"></i> Enviar pedido de orçamento
                         </button>
-                        <p class="text-sm text-gray-500">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta — é só apertar enviar.</p>
+                        <p class="text-sm text-gray-400">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta — é só apertar enviar.</p>
                         <div id="form-success" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-md" role="alert">Obrigado! Abrimos o WhatsApp com a sua mensagem. Se preferir, fale direto no WhatsApp (31) 97148-1737.</div>
                     </form>
                 </div>
@@ -473,52 +492,52 @@
                     
                     <div class="space-y-6">
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 bg-red-800 rounded-full p-3 text-white">
+                            <div class="flex-shrink-0 bg-[#FF3355] rounded-full p-3 text-white">
                                 <i class="fas fa-envelope text-xl"></i>
                             </div>
                                  <div class="ml-4">
                                 <h4 class="text-lg font-medium">E-mail</h4>
-                                <p class="text-gray-600">jtjcomufv@gmail.com</p>
-                                <a href="mailto:jtjcomufv@gmail.com" target="_blank" class="text-red-800 hover:text-red-900 font-medium inline-flex items-center mt-1">
+                                <p class="text-gray-400">jtjcomufv@gmail.com</p>
+                                <a href="mailto:jtjcomufv@gmail.com" target="_blank" class="text-[#FF3355] hover:text-[#FF5C73] font-medium inline-flex items-center mt-1">
                                     <i class="fas fa-external-link-alt mr-1"></i> Enviar e-mail
                                 </a>
                             </div>
                         </div>
                         
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 bg-red-800 rounded-full p-3 text-white">
+                            <div class="flex-shrink-0 bg-[#FF3355] rounded-full p-3 text-white">
                                 <i class="fab fa-whatsapp text-xl"></i>
                             </div>
                             <div class="ml-4">
                                 <h4 class="text-lg font-medium">WhatsApp</h4>
-                                <p class="text-gray-600">+55 (31) 97148-1737</p>
-                                <a href="https://wa.me/5531971481737" target="_blank" class="text-red-800 hover:text-red-900 font-medium inline-flex items-center mt-1">
+                                <p class="text-gray-400">+55 (31) 97148-1737</p>
+                                <a href="https://wa.me/5531971481737" target="_blank" class="text-[#FF3355] hover:text-[#FF5C73] font-medium inline-flex items-center mt-1">
                                     <i class="fas fa-external-link-alt mr-1"></i> Enviar mensagem
                                 </a>
                             </div>
                         </div>
                         
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 bg-red-800 rounded-full p-3 text-white">
+                            <div class="flex-shrink-0 bg-[#FF3355] rounded-full p-3 text-white">
                                 <i class="fab fa-linkedin-in text-xl"></i>
                             </div>
                             <div class="ml-4">
                                 <h4 class="text-lg font-medium">LinkedIn</h4>
-                                <p class="text-gray-600">Tim Gouveia</p>
-                                <a href="https://www.linkedin.com/in/tim-gouveia-74668245/" target="_blank" class="text-red-800 hover:text-red-900 font-medium inline-flex items-center mt-1">
+                                <p class="text-gray-400">Tim Gouveia</p>
+                                <a href="https://www.linkedin.com/in/tim-gouveia-74668245/" target="_blank" class="text-[#FF3355] hover:text-[#FF5C73] font-medium inline-flex items-center mt-1">
                                     <i class="fas fa-external-link-alt mr-1"></i> Ver perfil
                                 </a>
                             </div>
                         </div>
                         
                         <div class="flex items-start">
-                            <div class="flex-shrink-0 bg-red-800 rounded-full p-3 text-white">
+                            <div class="flex-shrink-0 bg-[#FF3355] rounded-full p-3 text-white">
                                 <i class="fab fa-instagram text-xl"></i>
                             </div>
                             <div class="ml-4">
                                 <h4 class="text-lg font-medium">Instagram</h4>
-                                <p class="text-gray-600">@timgouveia3</p>
-                                <a href="https://www.instagram.com/timgouveia3/" target="_blank" class="text-red-800 hover:text-red-900 font-medium inline-flex items-center mt-1">
+                                <p class="text-gray-400">@timgouveia3</p>
+                                <a href="https://www.instagram.com/timgouveia3/" target="_blank" class="text-[#FF3355] hover:text-[#FF5C73] font-medium inline-flex items-center mt-1">
                                     <i class="fas fa-external-link-alt mr-1"></i> Seguir
                                 </a>
                             </div>
@@ -531,7 +550,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-white py-8 px-4">
+    <footer class="bg-black text-white py-8 px-4">
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0">
@@ -589,12 +608,12 @@
         categoryBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 // Remove active class from all buttons
-                categoryBtns.forEach(b => b.classList.remove('active', 'bg-red-800', 'text-white'));
-                categoryBtns.forEach(b => b.classList.add('bg-gray-200', 'hover:bg-gray-300'));
+                categoryBtns.forEach(b => b.classList.remove('active', 'bg-[#FF3355]', 'text-white'));
+                categoryBtns.forEach(b => b.classList.add('bg-gray-200', 'hover:bg-[#2A2A40]'));
                 
                 // Add active class to clicked button
-                btn.classList.add('active', 'bg-red-800', 'text-white');
-                btn.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+                btn.classList.add('active', 'bg-[#FF3355]', 'text-white');
+                btn.classList.remove('bg-gray-200', 'hover:bg-[#2A2A40]');
                 
                 const category = btn.dataset.category;
                 
