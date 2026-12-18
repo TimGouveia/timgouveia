@@ -2,111 +2,150 @@
 <html lang="pt-BR">
 <head>
     <script>
-  if (location.protocol !== 'https:') {
+  if (location.protocol !== 'https:' && location.hostname.indexOf('timgouveia.com.br') !== -1) {
     location.replace(`https://${location.hostname}${location.pathname}`);
   }
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tim Gouveia | Locutor Profissional</title>
+    <title>Tim Gouveia | Locutor Comercial e Institucional</title>
+    <meta name="description" content="Tim Gouveia, locutor comercial e institucional. Ouça o portfólio de locuções e peça um orçamento.">
+    <meta name="theme-color" content="#0B0B14">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
-        
-        body {
-            font-family: 'Montserrat', sans-serif;
-            scroll-behavior: smooth;
-            background: linear-gradient(180deg, #0B0B14 0%, #12121F 50%, #0B0B14 100%);
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap');
 
-        .glitch-text {
-            text-shadow: 2px 0 #FF3355, -2px 0 #00E5FF;
+        :root{
+            --bg:#0B0B14; --card:rgba(22,22,38,.72); --line:rgba(255,255,255,.09);
+            --red:#FF3355; --cyan:#00E5FF; --muted:#9CA3AF;
         }
+        html{ scroll-behavior:smooth; }
+        body{
+            font-family:'Montserrat',sans-serif;
+            background:
+                radial-gradient(900px 500px at 85% -5%, rgba(0,229,255,.10), transparent 60%),
+                radial-gradient(800px 500px at -10% 30%, rgba(255,51,85,.08), transparent 60%),
+                linear-gradient(180deg,#0B0B14 0%,#101020 50%,#0B0B14 100%);
+            overflow-x:hidden;
+        }
+        ::selection{ background:var(--red); color:#fff; }
+        a,button{ -webkit-tap-highlight-color:transparent; }
+        a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+            outline:2px solid var(--cyan); outline-offset:3px; border-radius:6px;
+        }
+        .mono{ font-family:'JetBrains Mono',monospace; }
+        .serif{ font-family:'Instrument Serif',serif; }
+        .glitch-text{ text-shadow:2px 0 var(--red),-2px 0 var(--cyan); }
+        section{ scroll-margin-top:84px; }
+        nav,section,footer{ position:relative; z-index:1; }
 
-        section h2::after {
-            content: "";
-            display: block;
-            width: 80px;
-            height: 4px;
-            margin: 16px auto 0;
-            background: linear-gradient(90deg, #FF3355, #00E5FF);
-            border-radius: 2px;
-        }
+        /* fundo: onda viva (canvas) + progresso + capítulo */
+        #wave-bg{ position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+        #scroll-progress{ position:fixed; top:0; left:0; height:3px; width:0; z-index:60;
+            background:linear-gradient(90deg,var(--red),var(--cyan)); }
+        #chapter-pill{ position:fixed; left:16px; bottom:16px; z-index:50;
+            font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+            color:#D1D5DB; background:rgba(11,11,20,.72); border:1px solid var(--line);
+            border-radius:999px; padding:8px 14px; backdrop-filter:blur(10px); }
+        #chapter-pill b{ color:var(--cyan); font-weight:700; }
+        @media (max-width:640px){ #chapter-pill{ display:none; } }
 
-        #contact h2::after {
-            margin-left: 0;
-        }
-        
-        #wave-bg {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
+        /* navegação vidro */
+        nav.site-nav{ background:rgba(11,11,20,.78); backdrop-filter:blur(14px);
+            border-bottom:1px solid var(--line); }
+        .nav-link{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.16em;
+            text-transform:uppercase; color:#D1D5DB; padding:8px 10px; border-radius:8px; transition:.25s; }
+        .nav-link:hover{ color:#fff; background:rgba(255,255,255,.08); }
+        .nav-link.active{ color:var(--cyan); }
 
-        nav, section, footer {
-            position: relative;
-            z-index: 1;
-        }
+        /* cabeçalho de seção numerado (Douglas) */
+        .section-head{ margin-bottom:2.75rem; }
+        .eyebrow{ display:flex; align-items:center; gap:14px;
+            font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.28em;
+            text-transform:uppercase; color:var(--muted); }
+        .eyebrow .num{ color:var(--cyan); font-weight:700; }
+        .eyebrow::after{ content:""; flex:1; height:1px;
+            background:linear-gradient(90deg,rgba(255,51,85,.55),rgba(0,229,255,.25),transparent); }
+        .section-title{ font-size:clamp(2rem,5vw,3.25rem); font-weight:800; letter-spacing:-.02em;
+            line-height:1.05; margin-top:14px; }
+        .section-sub{ color:var(--muted); margin-top:12px; max-width:36rem; font-weight:300; font-size:1.05rem; }
 
-        .audio-wave {
-            position: relative;
-            height: 40px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .wave {
-            height: 40px;
-            width: 5px;
-            margin: 0 2px;
-            background: linear-gradient(to top, #FF3355, #00E5FF);
-            border-radius: 5px;
-            animation: wave 1.5s infinite ease-in-out;
-        }
-        
-        .wave:nth-child(2) { animation-delay: 0.2s; }
-        .wave:nth-child(3) { animation-delay: 0.4s; }
-        .wave:nth-child(4) { animation-delay: 0.6s; }
-        .wave:nth-child(5) { animation-delay: 0.8s; }
-        
-        @keyframes wave {
-            0%, 100% { transform: scaleY(0.3); }
-            50% { transform: scaleY(1); }
-        }
-        
-        .hero-bg {
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1511671782772-c97d3e27a5d2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
-            background-size: cover;
-            background-position: center;
-        }
-        
-        .audio-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 229, 255, 0.12);
-        }
-        
-        .video-thumbnail {
-            transition: all 0.3s ease;
-        }
-        
-        .video-thumbnail:hover {
-            transform: scale(1.03);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-        
-        .play-icon {
-            transition: all 0.3s ease;
-        }
-        
-        .video-thumbnail:hover .play-icon {
-            transform: scale(1.2);
-            color: #FF3355;
+        /* cartões translúcidos */
+        .glass{ background:var(--card); border:1px solid var(--line); border-radius:20px;
+            backdrop-filter:blur(12px); }
+        .audio-card{ transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease; }
+        .audio-card:hover{ transform:translateY(-5px); border-color:rgba(0,229,255,.35);
+            box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(0,229,255,.08); }
+        .audio-card.playing{ border-color:rgba(255,51,85,.55); }
+        .card-meta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;
+            font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.22em; text-transform:uppercase; }
+        .card-meta .cat{ color:var(--cyan); }
+        .card-meta .idx{ color:#6B7280; }
+
+        /* filtros */
+        .category-btn{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.16em;
+            text-transform:uppercase; padding:10px 18px; margin:0 4px 10px; border-radius:999px;
+            border:1px solid var(--line); background:rgba(31,31,48,.7); color:#D1D5DB; transition:.25s; cursor:pointer; }
+        .category-btn:hover{ border-color:rgba(0,229,255,.5); color:#fff; }
+        .category-btn.active{ background:var(--red); border-color:var(--red); color:#fff; }
+
+        /* player próprio */
+        .tg-player{ display:flex; align-items:center; gap:12px; margin-top:6px; }
+        .tg-play{ flex:0 0 auto; width:52px; height:52px; border-radius:50%; border:none; cursor:pointer;
+            background:linear-gradient(135deg,var(--red),#D12A47); color:#fff; font-size:17px;
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 8px 22px rgba(255,51,85,.35); transition:transform .2s ease,box-shadow .2s ease; }
+        .tg-play:hover{ transform:scale(1.07); box-shadow:0 10px 28px rgba(255,51,85,.5); }
+        .audio-card.playing .tg-play{ background:linear-gradient(135deg,var(--cyan),#00B8CC); color:#0B0B14;
+            box-shadow:0 8px 22px rgba(0,229,255,.35); }
+        .tg-wave{ position:relative; flex:1; height:44px; cursor:pointer; }
+        .tg-bars{ position:absolute; inset:0; display:flex; align-items:center; gap:2px; }
+        .tg-bars i{ flex:1; border-radius:2px; background:rgba(255,255,255,.22); min-width:2px; }
+        .tg-bars.played{ clip-path:inset(0 100% 0 0); }
+        .tg-bars.played i{ background:linear-gradient(180deg,var(--cyan),var(--red)); }
+        .tg-time{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);
+            white-space:nowrap; min-width:74px; text-align:right; }
+        .tg-download{ flex:0 0 auto; color:#6B7280; font-size:16px; padding:8px; transition:.25s; }
+        .tg-download:hover{ color:var(--cyan); }
+        @media (max-width:420px){ .tg-time{ display:none; } }
+
+        /* hero enxuto (Maxima) */
+        .hero-title{ font-size:clamp(2.9rem,8vw,5.6rem); font-weight:900; letter-spacing:-.03em; line-height:.98; }
+        .hero-photo{ position:relative; }
+        .hero-photo::before{ content:""; position:absolute; inset:0; border-radius:28px;
+            transform:translate(14px,14px); border:1px solid rgba(255,51,85,.6); z-index:-1; }
+        .hero-photo::after{ content:""; position:absolute; inset:0; border-radius:28px;
+            transform:translate(-10px,-10px); border:1px solid rgba(0,229,255,.35); z-index:-1; }
+        .btn-primary{ display:inline-flex; align-items:center; gap:12px; background:var(--red); color:#fff;
+            font-weight:700; padding:16px 30px; border-radius:999px; border:none; cursor:pointer;
+            font-size:1.05rem; box-shadow:0 14px 34px rgba(255,51,85,.38); transition:.25s; }
+        .btn-primary:hover{ background:#D12A47; transform:translateY(-2px); }
+        .hero-link{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.2em;
+            text-transform:uppercase; color:#D1D5DB; text-decoration:underline;
+            text-underline-offset:6px; text-decoration-color:rgba(0,229,255,.6); transition:.25s; }
+        .hero-link:hover{ color:var(--cyan); }
+        .stat-num{ font-size:clamp(1.9rem,4vw,2.9rem); font-weight:900; letter-spacing:-.02em; line-height:1; }
+        .stat-label{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.2em;
+            text-transform:uppercase; color:var(--muted); margin-top:8px; }
+
+        /* vídeos / depoimentos */
+        .video-thumbnail{ transition:transform .35s ease,border-color .35s ease; }
+        .video-thumbnail:hover{ transform:translateY(-5px); border-color:rgba(255,51,85,.45); }
+        .play-icon{ width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+            background:rgba(11,11,20,.72); border:1px solid rgba(255,255,255,.35); color:#fff;
+            backdrop-filter:blur(8px); transition:.3s; font-size:20px; }
+        .video-thumbnail:hover .play-icon{ background:var(--red); transform:scale(1.1); }
+        .quote{ font-family:'Instrument Serif',serif; font-style:italic;
+            font-size:clamp(1.25rem,2.4vw,1.6rem); line-height:1.35; color:#F3F4F6; }
+
+        /* revelação ao rolar */
+        .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease,transform .7s ease; }
+        .reveal.in{ opacity:1; transform:none; }
+        @media (prefers-reduced-motion:reduce){
+            html{ scroll-behavior:auto; }
+            .reveal{ opacity:1; transform:none; transition:none; }
+            .audio-card,.video-thumbnail,.btn-primary,.tg-play{ transition:none; }
         }
     </style>
     
@@ -123,21 +162,23 @@
 </head>
 <body class="bg-[#0B0B14] text-gray-100">
     <canvas id="wave-bg" aria-hidden="true"></canvas>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div id="chapter-pill" aria-hidden="true"><b>00</b> · Início</div>
     <!-- Navigation -->
-    <nav class="bg-[#0B0B14] shadow-md fixed w-full z-10 border-b border-white/10">
+    <nav class="site-nav fixed w-full z-50">
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex justify-between items-center h-16">
                 <div class="flex-shrink-0">
-                    <span class="text-xl font-bold text-white">TIM GOUVEIA</span>
+                    <a href="#home" class="text-lg font-extrabold tracking-wide text-white">TIM GOUVEIA<span class="text-[#FF3355]">.</span></a>
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#home" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Início</a>
-                        <a href="#portfolio" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Portfólio</a>
-                        <a href="#videos" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Vídeos</a>
-                        <a href="#about" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Sobre</a>
-                        <a href="#contact" class="px-3 py-2 rounded-md text-sm font-medium hover:bg-white/10">Contato</a>
-                        <a href="#contact" class="ml-2 bg-[#FF3355] hover:bg-[#D12A47] text-white px-4 py-2 rounded-md text-sm font-medium transition duration-300">Orçamento</a>
+                        <a href="#home" class="nav-link">Início</a>
+                        <a href="#portfolio" class="nav-link">Portfólio</a>
+                        <a href="#videos" class="nav-link">Vídeos</a>
+                        <a href="#about" class="nav-link">Sobre</a>
+                        <a href="#contact" class="nav-link">Contato</a>
+                        <a href="#contact" class="ml-3 bg-[#FF3355] hover:bg-[#D12A47] text-white px-5 py-2.5 rounded-full text-sm font-bold transition duration-300">Orçamento</a>
                     </div>
                 </div>
                 <div class="md:hidden">
@@ -150,44 +191,50 @@
             </div>
         </div>
         <!-- Mobile menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#0B0B14]">
+        <div id="mobile-menu" class="hidden md:hidden" style="background:rgba(11,11,20,.96)">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                 <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Início</a>
                 <a href="#portfolio" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Portfólio</a>
                 <a href="#videos" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Vídeos</a>
                 <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Sobre</a>
                 <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/10">Contato</a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium bg-[#FF3355] text-white">Orçamento</a>
+                <a href="#contact" class="block px-3 py-3 mt-2 rounded-full text-center text-base font-bold bg-[#FF3355] text-white">Orçamento</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero-bg text-white pt-32 pb-20 px-4 md:px-0">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center">
-            <div class="md:w-1/2 mb-10 md:mb-0">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4">Olá, eu sou <span class="text-[#00E5FF] glitch-text">Tim Gouveia</span></h1>
-                <p class="text-xl mb-8">Locutor profissional com mais de 15 anos de experiência. Faço locuções comerciais, podcasts e cursos EAD. Tenho certificado de locutor pela SR - Escola de Locução</p>
-                <div class="audio-wave mb-8">
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                    <div class="wave"></div>
-                    <div class="wave"></div>
+    <section id="home" class="text-white pt-36 pb-16 px-4 md:px-0">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-14">
+                <div class="md:w-3/5">
+                    <p class="eyebrow" style="max-width:34rem"><span class="num">00</span> Locução comercial · institucional · e-learning</p>
+                    <h1 class="hero-title mt-6">A voz certa<br>para a sua <span class="text-[#00E5FF] glitch-text">marca</span>.</h1>
+                    <p class="text-lg md:text-xl font-light text-gray-300 mt-6 max-w-xl">Sou <strong class="font-semibold text-white">Tim Gouveia</strong>, locutor profissional com mais de 15 anos de experiência. Comercial que vende, institucional que passa confiança — ouça e comprove.</p>
+                    <div class="flex flex-wrap items-center gap-6 mt-10">
+                        <button id="commercial-btn" class="btn-primary" aria-label="Ouvir apresentação pessoal">
+                            <i class="fas fa-play"></i><span>Ouvir minha voz</span>
+                        </button>
+                        <a href="#portfolio" class="hero-link">Ver portfólio</a>
+                    </div>
+                    <audio id="commercial-sample" preload="metadata" src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/APRESENTACAO_FINAL.mp3"></audio>
+                    <p class="mono text-[11px] tracking-[.2em] uppercase text-gray-500 mt-8">
+                        <a href="https://open.spotify.com/show/434dJ0v2iNwoamm1MXu5t3" target="_blank" rel="noopener noreferrer" class="hover:text-[#00E5FF] transition">Podcast no Spotify</a>
+                        <span class="mx-2 text-[#FF3355]">·</span>
+                        <a href="https://www.instagram.com/timgouveia3/" target="_blank" rel="noopener noreferrer" class="hover:text-[#00E5FF] transition">@timgouveia3</a>
+                    </p>
                 </div>
-                   <a href="https://open.spotify.com/show/434dJ0v2iNwoamm1MXu5t3" target="_blank" rel="noopener noreferrer" 
-                   class="ml-4 bg-[#00E5FF] hover:bg-[#00B8CC] text-[#0B0B14] px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center">
-                    <i class="fab fa-spotify mr-2"></i> Podcast no Spotify
-                </a>
-                <button id="commercial-btn" class="ml-4 bg-[#1F1F30] hover:bg-[#2A2A40] text-white px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center">
-                    <i class="fas fa-play mr-2"></i> Apresentação pessoal
-                </button>
-                <audio id="commercial-sample" src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/APRESENTACAO_FINAL.mp3"></audio>
+                <div class="md:w-2/5 flex justify-center">
+                    <div class="hero-photo w-72 md:w-80">
+                        <img src="https://raw.githubusercontent.com/TimGouveia/portfolio/refs/heads/main/fotos/FOTO_TIM06.webp" alt="Tim Gouveia, locutor profissional" class="w-full aspect-[4/5] object-cover rounded-[28px] border border-white/15 shadow-2xl">
+                    </div>
+                </div>
             </div>
-            <div class="md:w-1/2 flex justify-center">
-                <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-[#FF3355] shadow-xl">
-                    <img src="https://raw.githubusercontent.com/TimGouveia/portfolio/refs/heads/main/fotos/FOTO_TIM06.webp" alt="Tim Gouveia" class="w-full h-full object-cover">
-                </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-10 border-t border-white/10">
+                <div><p class="stat-num">15<span class="text-[#FF3355]">+</span></p><p class="stat-label">Anos de experiência</p></div>
+                <div><p class="stat-num">7</p><p class="stat-label">Amostras para ouvir agora</p></div>
+                <div><p class="stat-num">SR</p><p class="stat-label">Certificado · Escola de Locução</p></div>
+                <div><p class="stat-num">4</p><p class="stat-label">Estilos: comercial, institucional, narração e podcast</p></div>
             </div>
         </div>
     </section>
@@ -195,22 +242,25 @@
     <!-- Portfolio Section -->
     <section id="portfolio" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12">Portfólio de Áudios</h2>
+            <div class="section-head reveal"><p class="eyebrow"><span class="num">01</span> Portfólio</p><h2 class="section-title">Ouça. <span class="text-[#00E5FF]">Compare.</span> Escolha.</h2><p class="section-sub">Amostras reais de locução comercial, institucional, narração e podcast. Aperte o play — a voz fala por si.</p></div>
             
             <!-- Audio Categories -->
-            <div class="flex flex-wrap justify-center mb-8">
-                <button class="category-btn active px-4 py-2 mx-2 mb-2 bg-[#FF3355] text-white rounded-md" data-category="all">Todos</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="commercial">Comercial</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="institutional">Institucional</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="narration">Narração</button>
-                <button class="category-btn px-4 py-2 mx-2 mb-2 bg-[#1F1F30] hover:bg-[#2A2A40] text-gray-200 rounded-md" data-category="podcast">Podcast</button>
+            <div class="flex flex-wrap mb-10 reveal" role="group" aria-label="Filtrar amostras por categoria">
+                <button class="category-btn active" data-category="all">Todos</button>
+                <button class="category-btn" data-category="commercial">Comercial</button>
+                <button class="category-btn" data-category="institutional">Institucional</button>
+                <button class="category-btn" data-category="narration">Narração</button>
+                <button class="category-btn" data-category="podcast">Podcast</button>
             </div>
-
-                <!-- Narration 1 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
-                    <div class="p-4">
-                        <h3 class="text-xl font-semibold mb-2">Narração para Teatro</h3>
-                        <p class="text-gray-400 mb-4">Locução para a introdução da peça "Terra" - Teatro.</p>
+            
+            <!-- Audio Samples -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Narration 1 -->
+                <div class="audio-card glass overflow-hidden audio-sample reveal" data-category="narration">
+                    <div class="p-6">
+                        <div class="card-meta"><span class="cat">Narração</span><span class="idx">01</span></div>
+                        <h3 class="text-xl font-bold tracking-tight mb-2">Narração para Teatro</h3>
+                        <p class="text-gray-400 font-light mb-5">Locução para a introdução da peça "Terra" - Teatro.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/SOL_PECA_TERRA_.mp3" type="audio/mpeg">
@@ -222,14 +272,13 @@
                         </div>
                     </div>
                 </div>
-            
-            <!-- Audio Samples -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
                 <!-- Commercial 1 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="commercial">
-                    <div class="p-4">
-                        <h3 class="text-xl font-semibold mb-2">Locução Comercial</h3>
-                        <p class="text-gray-400 mb-4">Locução para campanha ficcional de imobiliária - redes sociais.</p>
+                <div class="audio-card glass overflow-hidden audio-sample reveal" data-category="commercial">
+                    <div class="p-6">
+                        <div class="card-meta"><span class="cat">Comercial</span><span class="idx">02</span></div>
+                        <h3 class="text-xl font-bold tracking-tight mb-2">Locução Comercial</h3>
+                        <p class="text-gray-400 font-light mb-5">Locução para campanha ficcional de imobiliária - redes sociais.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_COLOQUIAL_COM_TRILHA.mp3" type="audio/mpeg">
@@ -243,10 +292,11 @@
                 </div>
                 
                 <!-- Narration 2 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="narration">
-                    <div class="p-4">
-                        <h3 class="text-xl font-semibold mb-2">Locução Standard</h3>
-                        <p class="text-gray-400 mb-4">Locução para campanha ficcional de banco - rádio.</p>
+                <div class="audio-card glass overflow-hidden audio-sample reveal" data-category="narration">
+                    <div class="p-6">
+                        <div class="card-meta"><span class="cat">Narração</span><span class="idx">03</span></div>
+                        <h3 class="text-xl font-bold tracking-tight mb-2">Locução Standard</h3>
+                        <p class="text-gray-400 font-light mb-5">Locução para campanha ficcional de banco - rádio.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_STANDARD_COM_TRILHA.mp3" type="audio/mpeg">
@@ -260,10 +310,11 @@
                 </div>
                 
                 <!-- Podcast 1 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="podcast">
-                    <div class="p-4">
-                        <h3 class="text-xl font-semibold mb-2">Podcast - Entretenimento</h3>
-                        <p class="text-gray-400 mb-4">Trecho do Podcast Audiovisualizando - The Last of Us S02E01.</p>
+                <div class="audio-card glass overflow-hidden audio-sample reveal" data-category="podcast">
+                    <div class="p-6">
+                        <div class="card-meta"><span class="cat">Podcast</span><span class="idx">04</span></div>
+                        <h3 class="text-xl font-bold tracking-tight mb-2">Podcast - Entretenimento</h3>
+                        <p class="text-gray-400 font-light mb-5">Trecho do Podcast Audiovisualizando - The Last of Us S02E01.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/AUDIOVISUALIZANDO_S02E01.mp3" type="audio/mpeg">
@@ -277,10 +328,11 @@
                 </div>
                 
                 <!-- Commercial 2 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="commercial">
-                    <div class="p-4">
-                        <h3 class="text-xl font-semibold mb-2">Locução Varejo</h3>
-                        <p class="text-gray-400 mb-4">Locução para campanha ficcional de loja de Eletrodomésticos.</p>
+                <div class="audio-card glass overflow-hidden audio-sample reveal" data-category="commercial">
+                    <div class="p-6">
+                        <div class="card-meta"><span class="cat">Comercial</span><span class="idx">05</span></div>
+                        <h3 class="text-xl font-bold tracking-tight mb-2">Locução Varejo</h3>
+                        <p class="text-gray-400 font-light mb-5">Locução para campanha ficcional de loja de Eletrodomésticos.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/LOCUCAO_VAREJO_COM_TRILHA.mp3" type="audio/mpeg">
@@ -294,10 +346,11 @@
                 </div>
                 
                 <!-- Institutional 1 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="institutional">
-                    <div class="p-4">
-                        <h3 class="text-xl font-semibold mb-2">Locução Institucional</h3>
-                        <p class="text-gray-400 mb-4">Locução para campanha Institucional da Faculdade Univiçosa.</p>
+                <div class="audio-card glass overflow-hidden audio-sample reveal" data-category="institutional">
+                    <div class="p-6">
+                        <div class="card-meta"><span class="cat">Institucional</span><span class="idx">06</span></div>
+                        <h3 class="text-xl font-bold tracking-tight mb-2">Locução Institucional</h3>
+                        <p class="text-gray-400 font-light mb-5">Locução para campanha Institucional da Faculdade Univiçosa.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/UNIVICOSA_COM_TRATAMENTO.mp3" type="audio/mpeg">
@@ -311,10 +364,11 @@
                 </div>
                 
                 <!-- Commercial 3 -->
-                <div class="audio-card bg-[#161624] rounded-lg overflow-hidden shadow-md transition duration-300 audio-sample" data-category="commercial">
-                    <div class="p-4">
-                        <h3 class="text-xl font-semibold mb-2">Locução Comercial</h3>
-                        <p class="text-gray-400 mb-4">Locução para campanha da Empresa Microbiota Brasil.</p>
+                <div class="audio-card glass overflow-hidden audio-sample reveal" data-category="commercial">
+                    <div class="p-6">
+                        <div class="card-meta"><span class="cat">Comercial</span><span class="idx">07</span></div>
+                        <h3 class="text-xl font-bold tracking-tight mb-2">Locução Comercial</h3>
+                        <p class="text-gray-400 font-light mb-5">Locução para campanha da Empresa Microbiota Brasil.</p>
                         <div class="flex items-center justify-between">
                             <audio controls class="w-full">
                                 <source src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/MICROBIOTA_BRASIL.mp3" type="audio/mpeg">
@@ -333,15 +387,15 @@
     <!-- Videos Section -->
     <section id="videos" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12">Vídeos - Música e Comunicação</h2>
+            <div class="section-head reveal"><p class="eyebrow"><span class="num">02</span> Vídeos</p><h2 class="section-title">Música e comunicação</h2><p class="section-sub">Presença de câmera e de palco: canto, chamada para TV e Trio Lútica.</p></div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Video 1 -->
-                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-[#161624]">
+                <div class="video-thumbnail glass overflow-hidden reveal">
                     <div class="relative">
                         <img src="https://i.ytimg.com/vi/E6Xvz6nUNec/hqdefault.jpg" alt="Video 1" class="w-full h-48 object-cover">
                         <a href="https://youtu.be/E6Xvz6nUNec?si=GU3vQug0KeqTb-oB" target="_blank" class="absolute inset-0 flex items-center justify-center">
-                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-[#FF3355]">
+                            <div class="play-icon">
                                 <i class="fas fa-play text-2xl"></i>
                             </div>
                         </a>
@@ -353,11 +407,11 @@
                 </div>
                 
                 <!-- Video 2 -->
-                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-[#161624]">
+                <div class="video-thumbnail glass overflow-hidden reveal">
                     <div class="relative">
                         <img src="https://i.ytimg.com/vi/LOCsX15wLZo/hqdefault.jpg" alt="Video 2" class="w-full h-48 object-cover">
                         <a href="https://www.instagram.com/reel/Cu15SuQOZ3bV8Fzy2_8TcMr9dGc-Q59es--s_Y0/" target="_blank" class="absolute inset-0 flex items-center justify-center">
-                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-[#FF3355]">
+                            <div class="play-icon">
                                 <i class="fas fa-play text-2xl"></i>
                             </div>
                         </a>
@@ -369,11 +423,11 @@
                 </div>
                 
                 <!-- Video 3 -->
-                <div class="video-thumbnail rounded-lg overflow-hidden shadow-md bg-[#161624]">
+                <div class="video-thumbnail glass overflow-hidden reveal">
                     <div class="relative">
                         <img src="https://i.ytimg.com/vi/RshNhNDGj5E/hqdefault.jpg" alt="Video 3" class="w-full h-48 object-cover">
                         <a href="https://youtu.be/RshNhNDGj5E" target="_blank" class="absolute inset-0 flex items-center justify-center">
-                            <div class="play-icon bg-white bg-opacity-80 rounded-full p-4 text-[#FF3355]">
+                            <div class="play-icon">
                                 <i class="fas fa-play text-2xl"></i>
                             </div>
                         </a>
@@ -388,7 +442,7 @@
             </div>
             
             <div class="text-center mt-12">
-                <a href="https://www.youtube.com/@jtjcomufv" target="_blank" class="inline-flex items-center px-6 py-3 bg-[#FF3355] hover:bg-[#D12A47] text-white rounded-md font-medium transition duration-300">
+                <a href="https://www.youtube.com/@jtjcomufv" target="_blank" class="inline-flex items-center px-7 py-3.5 bg-[#FF3355] hover:bg-[#D12A47] text-white rounded-full font-bold transition duration-300">
                     <i class="fab fa-youtube mr-2"></i> Ver mais no YouTube
                 </a>
             </div>
@@ -398,26 +452,26 @@
     <!-- About Section -->
     <section id="about" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12">Sobre Mim</h2>
+            <div class="section-head reveal"><p class="eyebrow"><span class="num">03</span> Sobre</p><h2 class="section-title">Quem está por trás da voz</h2></div>
             
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
-                    <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-[#FF3355] shadow-lg">
-                        <img src="https://github.com/TimGouveia/portfolio/blob/main/fotos/BONE_T1.webp?raw=true" alt="Tim Gouveia" class="w-full h-full object-cover">
-                    </div>
+                    <div class="hero-photo w-64"><div class="rounded-[28px] overflow-hidden border border-white/15 shadow-2xl">
+                        <img src="https://github.com/TimGouveia/portfolio/blob/main/fotos/BONE_T1.webp?raw=true" alt="Tim Gouveia" class="w-full aspect-[4/5] object-cover">
+                    </div></div>
                 </div>
                 
                 <div class="md:w-2/3 md:pl-12">
-                    <p class="text-lg mb-6">
+                    <p class="text-[1.05rem] leading-relaxed font-light text-gray-300 mb-6">
                         Com mais de 15 anos de experiência em canto e locução, Tim Gouveia traz uma locução versátil e confiável. Sua trajetória inclui trabalhos musicais e em comunicação para empresas, universidades, produtoras de conteúdo, emissoras de rádio e TV, além de trabalhos próprios, como o Podcast Audiovisualizando, disponível no Spotify.
                     </p>
                     
-                    <p class="text-lg mb-6">
+                    <p class="text-[1.05rem] leading-relaxed font-light text-gray-300 mb-6">
                         Formado em Comunicação Social com especialização em Jornalismo, Tim combina técnica com apreço artístico para entregar trabalhos que se destacam pela clareza e profissionalismo.
                     </p>
                     
                     <div class="mb-8">
-                        <h3 class="text-xl font-semibold mb-4 text-[#FF3355]">Equipamentos e Configuração</h3>
+                        <h3 class="mono text-xs tracking-[.28em] uppercase text-[#FF3355] mb-5 mt-10">Equipamentos e configuração</h3>
                         <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <li class="flex items-center">
                                 <i class="fas fa-microphone text-[#FF3355] mr-2"></i>
@@ -439,23 +493,23 @@
                     </div>
                     
                     <div>
-                        <h3 class="text-xl font-semibold mb-4 text-[#FF3355]">Depoimentos</h3>
+                        <h3 class="mono text-xs tracking-[.28em] uppercase text-[#FF3355] mb-5 mt-10">Depoimentos</h3>
                         <div class="grid grid-cols-1 md:grid-cols-1 gap-6">
-                            <div class="bg-[#161624] p-4 rounded-lg flex items-start gap-4">
+                            <div class="glass p-6 flex items-start gap-4 reveal">
                                 <img src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/fotos/SARA.webp?raw=true"
                                     alt="Sara Brunelli"
                                     class="w-16 h-16 rounded-lg object-cover border-2 border-[#FF3355]">
                                 <div class="flex-1">
-                                    <p class="italic mb-2">"A voz do Tim é muito agradável de ouvir. É um respiro bom no meio de tantas produções super aceleradas, mas sem ficar monótona. A dicção, entonação… tudo me prende de uma forma leve! Me sinto batendo um papo, mesmo só ouvindo. Já faz parte da rotina, toda semana 🥰"</p>
+                                    <p class="quote mb-3">"A voz do Tim é muito agradável de ouvir. É um respiro bom no meio de tantas produções super aceleradas, mas sem ficar monótona. A dicção, entonação… tudo me prende de uma forma leve! Me sinto batendo um papo, mesmo só ouvindo. Já faz parte da rotina, toda semana 🥰"</p>
                                     <p class="font-semibold">— Sara Brunelli, jornalista de moda e consultora de estilo</p>
                             </div>
                         </div>
-                             <div class="bg-[#161624] p-4 rounded-lg flex items-start gap-4">
+                             <div class="glass p-6 flex items-start gap-4 reveal">
                                  <img src="https://raw.githubusercontent.com/TimGouveia/portfolio/main/fotos/KITIM.webp?raw=true"
                                       alt="Marcos Kitim"
                                       class="w-16 h-16 rounded-lg object-cover border-2 border-[#FF3355]">
                                  <div class="flex-1">
-                                      <p class="italic mb-2">"As locuções do Tim em nossos projetos foram impecáveis. A entonação e o ritmo transmitiram exatamente a mensagem desejada."</p>
+                                      <p class="quote mb-3">"As locuções do Tim em nossos projetos foram impecáveis. A entonação e o ritmo transmitiram exatamente a mensagem desejada."</p>
                                       <p class="font-semibold">— Marcos Kitim, Videomaker</p>
                             </div>
                         </div>
@@ -468,11 +522,11 @@
     <!-- Contact Section -->
     <section id="contact" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-bold mb-12">Contato</h2>
+            <div class="section-head reveal"><p class="eyebrow"><span class="num">04</span> Contato</p><h2 class="section-title">Vamos gravar o seu projeto?</h2><p class="section-sub">Conte o que você precisa e receba um orçamento. O formulário abre o WhatsApp com a mensagem pronta.</p></div>
             <div class="flex flex-col md:flex-row">
                 <div class="md:w-1/2 md:pr-8 mb-10 md:mb-0">
-                    <h3 class="text-xl font-semibold mb-6">Peça um orçamento</h3>
-                    <form id="contact-form" class="bg-[#161624] border border-white/10 rounded-lg shadow-md p-6 space-y-4">
+                    <h3 class="mono text-xs tracking-[.28em] uppercase text-[#00E5FF] mb-6">Peça um orçamento</h3>
+                    <form id="contact-form" class="glass p-7 space-y-5 reveal">
                         <div>
                             <label for="contact-name" class="block text-sm font-medium mb-1">Nome</label>
                             <input id="contact-name" name="name" type="text" required placeholder="Seu nome" class="w-full bg-[#0F0F1A] text-gray-100 border border-gray-700 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#FF3355]">
@@ -496,15 +550,15 @@
                             <label for="contact-message" class="block text-sm font-medium mb-1">Sobre o projeto</label>
                             <textarea id="contact-message" name="message" rows="4" required placeholder="Conte sobre o projeto: onde a locução vai ao ar, prazo, duração..." class="w-full bg-[#0F0F1A] text-gray-100 border border-gray-700 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#FF3355]"></textarea>
                         </div>
-                        <button type="submit" class="w-full bg-[#FF3355] hover:bg-[#D12A47] text-white px-6 py-3 rounded-md font-medium transition duration-300 inline-flex items-center justify-center">
+                        <button type="submit" class="w-full bg-[#FF3355] hover:bg-[#D12A47] text-white px-6 py-4 rounded-full font-bold transition duration-300 inline-flex items-center justify-center">
                             <i class="fab fa-whatsapp mr-2"></i> Enviar pedido de orçamento
                         </button>
                         <p class="text-sm text-gray-400">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta — é só apertar enviar.</p>
-                        <div id="form-success" class="hidden bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-md" role="alert">Obrigado! Abrimos o WhatsApp com a sua mensagem. Se preferir, fale direto no WhatsApp (31) 97148-1737.</div>
+                        <div id="form-success" class="hidden border border-emerald-400/40 text-emerald-200 px-4 py-3 rounded-xl" style="background:rgba(6,78,59,.35)" role="alert">Obrigado! Abrimos o WhatsApp com a sua mensagem. Se preferir, fale direto no WhatsApp (31) 97148-1737.</div>
                     </form>
                 </div>
                 <div class="md:w-1/2 md:pl-8">
-                    <h3 class="text-xl font-semibold mb-6">Me encontre aqui</h3>
+                    <h3 class="mono text-xs tracking-[.28em] uppercase text-[#00E5FF] mb-6">Me encontre aqui</h3>
                     
                     <div class="space-y-6">
                         <div class="flex items-start">
@@ -570,7 +624,7 @@
         <div class="max-w-6xl mx-auto">
             <div class="flex flex-col md:flex-row justify-between items-center">
                 <div class="mb-4 md:mb-0">
-                    <span class="text-xl font-bold">TIM GOUVEIA</span>
+                    <span class="text-lg font-extrabold tracking-wide">TIM GOUVEIA<span class="text-[#FF3355]">.</span></span>
                     <p class="text-gray-400 mt-1">Locutor Profissional</p>
                 </div>
                 
@@ -588,172 +642,261 @@
             </div>
             
             <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400 text-sm">
-                <p>&copy; 2025 Tim Gouveia. Todos os direitos reservados.</p>
-                <p class="mt-1">Desenvolvido com paixão por profissionais criativos.</p>
+                <p class="mono text-[11px] tracking-[.2em] uppercase">&copy; <span id="year">2026</span> Tim Gouveia · Locução comercial e institucional</p>
+                
             </div>
         </div>
     </footer>
 
     <script>
-        // Mobile menu toggle
+        // Menu mobile
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+        // Ano do rodapé
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // ---------- Player de áudio próprio ----------
+        const allAudios = [];
+        function fmt(s){ if(!isFinite(s)) return '--:--'; s=Math.max(0,Math.round(s));
+            return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+        function pauseOthers(current){
+            allAudios.forEach(a => { if (a !== current && !a.paused) a.pause(); });
+        }
+        // alturas pseudo-aleatórias estáveis por faixa (visual de waveform)
+        function barHeights(seed, n){
+            let x = seed; const out = [];
+            for (let i=0;i<n;i++){ x = (x*9301+49297)%233280; const r = x/233280;
+                const env = 0.45 + 0.55*Math.sin(Math.PI*i/(n-1));
+                out.push(Math.round((18 + r*72) * env)); }
+            return out;
+        }
+        document.querySelectorAll('.audio-sample').forEach((card, cardIdx) => {
+            const audio = card.querySelector('audio');
+            const download = card.querySelector('a[download]');
+            const title = (card.querySelector('h3')||{}).textContent || 'amostra';
+            if (!audio) return;
+            audio.removeAttribute('controls');
+            audio.preload = 'metadata';
+            allAudios.push(audio);
+
+            const player = document.createElement('div');
+            player.className = 'tg-player';
+            const heights = barHeights(1234 + cardIdx*777, 36);
+            const bars = heights.map(h => '<i style="height:'+h+'%"></i>').join('');
+            player.innerHTML =
+                '<button type="button" class="tg-play" aria-label="Ouvir ' + title + '"><i class="fas fa-play"></i></button>' +
+                '<div class="tg-wave" role="slider" tabindex="0" aria-label="Progresso de ' + title + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
+                    '<div class="tg-bars">' + bars + '</div>' +
+                    '<div class="tg-bars played">' + bars + '</div>' +
+                '</div>' +
+                '<span class="tg-time">0:00 / --:--</span>';
+            const wrap = audio.parentElement;
+            wrap.replaceWith(player);
+            player.appendChild(audio);
+            audio.style.display = 'none';
+            if (download){
+                download.className = 'tg-download';
+                download.setAttribute('aria-label', 'Baixar ' + title);
+                download.title = 'Baixar amostra';
+                player.appendChild(download);
+            }
+            const btn = player.querySelector('.tg-play');
+            const icon = btn.querySelector('i');
+            const wave = player.querySelector('.tg-wave');
+            const played = player.querySelector('.tg-bars.played');
+            const time = player.querySelector('.tg-time');
+            function render(){
+                const d = audio.duration || 0, t = audio.currentTime || 0;
+                const pct = d ? (t/d*100) : 0;
+                played.style.clipPath = 'inset(0 ' + (100-pct) + '% 0 0)';
+                time.textContent = fmt(t) + ' / ' + fmt(d);
+                wave.setAttribute('aria-valuenow', Math.round(pct));
+            }
+            btn.addEventListener('click', () => {
+                if (audio.paused){ pauseOthers(audio); audio.play(); } else audio.pause();
+            });
+            audio.addEventListener('play', () => { icon.className='fas fa-pause';
+                btn.setAttribute('aria-label','Pausar '+title); card.classList.add('playing'); });
+            audio.addEventListener('pause', () => { icon.className='fas fa-play';
+                btn.setAttribute('aria-label','Ouvir '+title); card.classList.remove('playing'); });
+            audio.addEventListener('ended', () => { render(); });
+            audio.addEventListener('loadedmetadata', render);
+            audio.addEventListener('timeupdate', render);
+            function seek(clientX){
+                const r = wave.getBoundingClientRect();
+                const ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+                if (audio.duration) { audio.currentTime = ratio * audio.duration; render(); }
+            }
+            wave.addEventListener('pointerdown', e => { seek(e.clientX); });
+            wave.addEventListener('keydown', e => {
+                if (!audio.duration) return;
+                if (e.key === 'ArrowRight'){ audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); e.preventDefault(); }
+                if (e.key === 'ArrowLeft'){ audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
+            });
+            render();
         });
-        
-        // Commercial sample button
+
+        // Apresentação pessoal (hero)
         const commercialBtn = document.getElementById('commercial-btn');
         const commercialSample = document.getElementById('commercial-sample');
-        
-        commercialBtn.addEventListener('click', () => {
-            if (commercialSample.paused) {
-                commercialSample.play();
-                commercialBtn.innerHTML = '<i class="fas fa-pause mr-2"></i> Pausar';
-            } else {
-                commercialSample.pause();
-                commercialBtn.innerHTML = '<i class="fas fa-play mr-2"></i> Apresentação pessoal';
-            }
-        });
-        
-        // Audio category filtering
+        if (commercialBtn && commercialSample){
+            allAudios.push(commercialSample);
+            const cIcon = commercialBtn.querySelector('i');
+            const cLabel = commercialBtn.querySelector('span');
+            commercialBtn.addEventListener('click', () => {
+                if (commercialSample.paused){ pauseOthers(commercialSample); commercialSample.play(); }
+                else commercialSample.pause();
+            });
+            commercialSample.addEventListener('play', () => { cIcon.className='fas fa-pause'; cLabel.textContent='Pausar'; });
+            const resetHero = () => { cIcon.className='fas fa-play'; cLabel.textContent='Ouvir minha voz'; };
+            commercialSample.addEventListener('pause', resetHero);
+            commercialSample.addEventListener('ended', resetHero);
+        }
+
+        // Filtro de categorias (pausa o que sair de cena)
         const categoryBtns = document.querySelectorAll('.category-btn');
         const audioSamples = document.querySelectorAll('.audio-sample');
-        
         categoryBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                // Remove active class from all buttons
-                categoryBtns.forEach(b => b.classList.remove('active', 'bg-[#FF3355]', 'text-white'));
-                categoryBtns.forEach(b => b.classList.add('bg-[#1F1F30]', 'hover:bg-[#2A2A40]'));
-                
-                // Add active class to clicked button
-                btn.classList.add('active', 'bg-[#FF3355]', 'text-white');
-                btn.classList.remove('bg-[#1F1F30]', 'hover:bg-[#2A2A40]');
-                
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
                 const category = btn.dataset.category;
-                
-                // Show/hide audio samples based on category
                 audioSamples.forEach(sample => {
-                    if (category === 'all' || sample.dataset.category === category) {
-                        sample.style.display = 'block';
-                    } else {
-                        sample.style.display = 'none';
-                    }
+                    const show = category === 'all' || sample.dataset.category === category;
+                    sample.style.display = show ? 'block' : 'none';
+                    if (!show){ const a = sample.querySelector('audio'); if (a && !a.paused) a.pause(); }
                 });
             });
         });
-        
-        // Form submission: abre o WhatsApp do Tim com a mensagem do orçamento pronta
+
+        // Formulário: abre o WhatsApp com a mensagem pronta
         const contactForm = document.getElementById('contact-form');
         const formSuccess = document.getElementById('form-success');
-
         if (contactForm) {
             contactForm.addEventListener('submit', (e) => {
                 e.preventDefault();
-
                 const name = document.getElementById('contact-name').value.trim();
                 const email = document.getElementById('contact-email').value.trim();
                 const type = document.getElementById('contact-type').value;
                 const message = document.getElementById('contact-message').value.trim();
-
                 const text = 'Olá, Tim! Quero pedir um orçamento de locução.\n\nNome: ' + name + '\nE-mail: ' + email + '\nTipo de locução: ' + type + '\nProjeto: ' + message;
                 window.open('https://wa.me/5531971481737?text=' + encodeURIComponent(text), '_blank');
-
                 if (formSuccess) {
                     formSuccess.classList.remove('hidden');
-                    setTimeout(() => {
-                        formSuccess.classList.add('hidden');
-                    }, 8000);
+                    setTimeout(() => formSuccess.classList.add('hidden'), 8000);
                 }
                 contactForm.reset();
             });
         }
-        
-        // Smooth scrolling for anchor links
+
+        // Âncoras suaves + fecha menu mobile
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (!target) return;
                 e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    // Close mobile menu if open
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
-                }
+                target.scrollIntoView({ behavior: 'smooth' });
+                if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
             });
         });
+
+        // Revelação ao rolar
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window){
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+            }, { threshold: 0.12 });
+            revealEls.forEach(el => io.observe(el));
+        } else revealEls.forEach(el => el.classList.add('in'));
+
+        // Capítulo atual + link ativo no menu
+        const chapters = [
+            ['home','00','Início'], ['portfolio','01','Portfólio'], ['videos','02','Vídeos'],
+            ['about','03','Sobre'], ['contact','04','Contato']
+        ];
+        const pill = document.getElementById('chapter-pill');
+        if ('IntersectionObserver' in window){
+            const cio = new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    const ch = chapters.find(c => c[0] === en.target.id);
+                    if (!ch) return;
+                    if (pill) pill.innerHTML = '<b>' + ch[1] + '</b> · ' + ch[2];
+                    document.querySelectorAll('.nav-link').forEach(l =>
+                        l.classList.toggle('active', l.getAttribute('href') === '#' + ch[0]));
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+            chapters.forEach(c => { const el = document.getElementById(c[0]); if (el) cio.observe(el); });
+        }
     </script>
 <script>
-    // Onda de áudio sutil com glitch, reage à rolagem da página.
+    // Onda de áudio viva: amplitude, cor e altura da faixa acompanham a rolagem;
+    // velocidade do scroll excita as barrinhas; glitch discreto de tempos em tempos.
     (function () {
         var canvas = document.getElementById('wave-bg');
+        var progress = document.getElementById('scroll-progress');
         if (!canvas || !canvas.getContext) return;
         var ctx = canvas.getContext('2d');
         var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         var W = 0, H = 0, bars = [];
-        function buildBars() {
-            bars = [];
-            for (var x = 0; x < W; x += 14) bars.push({ x: x, w: 3 });
-        }
-        function resize() {
+        function buildBars(){ bars = []; for (var x = 6; x < W; x += 14) bars.push(x); }
+        function resize(){
             W = window.innerWidth; H = window.innerHeight;
-            canvas.width = Math.floor(W * dpr);
-            canvas.height = Math.floor(H * dpr);
-            canvas.style.width = W + 'px';
-            canvas.style.height = H + 'px';
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            buildBars();
+            canvas.width = Math.floor(W*dpr); canvas.height = Math.floor(H*dpr);
+            canvas.style.width = W+'px'; canvas.style.height = H+'px';
+            ctx.setTransform(dpr,0,0,dpr,0,0); buildBars();
         }
-        var lastY = window.scrollY || 0, velocity = 0;
+        function mix(a,b,t){ return Math.round(a+(b-a)*t); }
+        var lastY = window.scrollY || 0, velocity = 0, smoothP = 0;
         var glitchUntil = 0, nextGlitch = 0;
-        function frame(now) {
+        function frame(now){
             var y = window.scrollY || 0;
-            velocity = velocity * 0.9 + Math.min(Math.abs(y - lastY), 60) * 0.1;
+            var max = Math.max(1, document.documentElement.scrollHeight - H);
+            var p = Math.min(1, Math.max(0, y/max));
+            smoothP += (p - smoothP) * 0.08;
+            if (progress) progress.style.width = (p*100).toFixed(2) + '%';
+            velocity = velocity*0.92 + Math.min(Math.abs(y-lastY),70)*0.08;
             lastY = y;
-            var t = now / 1000;
-            var phase = y * 0.0022 + (reduced ? 0 : t * 0.6);
-            ctx.clearRect(0, 0, W, H);
-            var midY = H * 0.5;
+            var t = now/1000;
+            var phase = y*0.0026 + (reduced ? 0 : t*0.55);
+            ctx.clearRect(0,0,W,H);
+            // faixa central desce devagar conforme a página avança (narrativa)
+            var midY = H * (0.38 + smoothP*0.30);
+            var baseAmp = 30 + smoothP*38 + Math.min(velocity*1.5, 58);
             var glitching = now < glitchUntil;
-            if (!glitching && now > nextGlitch) {
-                glitchUntil = now + 140;
-                nextGlitch = now + 2200 + Math.random() * 2600;
+            if (!reduced && !glitching && now > nextGlitch){
+                glitchUntil = now + 130;
+                nextGlitch = now + 2600 + Math.random()*3200;
             }
-            for (var i = 0; i < bars.length; i++) {
-                var b = bars[i];
-                var s = Math.sin(i * 0.32 + phase) * 0.6 + Math.sin(i * 0.11 - phase * 0.7) * 0.4;
-                var amp = 26 + Math.min(velocity * 1.2, 46) + Math.sin(y * 0.001 + i * 0.05) * 10;
-                var h = Math.max(4, Math.abs(s) * amp);
-                var alpha = 0.07 + Math.abs(s) * 0.13;
-                var color = '0, 229, 255';
+            for (var i=0;i<bars.length;i++){
+                var x = bars[i], fx = x/Math.max(1,W);
+                var s = Math.sin(i*0.32+phase)*0.6 + Math.sin(i*0.11-phase*0.7)*0.4
+                      + Math.sin(i*0.045+phase*0.35)*0.35;
+                var env = 0.55 + 0.45*Math.sin(Math.PI*fx);
+                var h = Math.max(3, Math.abs(s)*baseAmp*env);
+                // cor migra ciano -> vermelho ao longo da página e da largura
+                var ct = Math.min(1, Math.max(0, fx*0.55 + smoothP*0.65 - 0.1));
+                var r = mix(0,255,ct), g = mix(229,51,ct), b = mix(255,85,ct);
+                var alpha = 0.06 + Math.abs(s)*0.13 + Math.min(velocity*0.002,0.08);
                 var dx = 0;
-                if (glitching && Math.random() < 0.12) {
-                    color = Math.random() < 0.5 ? '255, 51, 85' : '0, 229, 255';
-                    dx = (Math.random() - 0.5) * 8;
-                    alpha = Math.min(alpha + 0.14, 0.35);
+                if (glitching && Math.random() < 0.10){
+                    dx = (Math.random()-0.5)*10;
+                    alpha = Math.min(alpha+0.16, 0.38);
+                    if (Math.random() < 0.5){ r=255; g=51; b=85; } else { r=0; g=229; b=255; }
                 }
-                ctx.fillStyle = 'rgba(' + color + ',' + alpha.toFixed(3) + ')';
-                ctx.fillRect(b.x + dx, midY - h / 2, b.w, h);
+                ctx.fillStyle = 'rgba('+r+','+g+','+b+','+alpha.toFixed(3)+')';
+                ctx.fillRect(x+dx, midY-h/2, 3, h);
             }
             if (!reduced) requestAnimationFrame(frame);
         }
-        window.addEventListener('resize', resize);
-        window.addEventListener('scroll', function () {
-            if (reduced) frame(performance.now());
-        }, { passive: true });
+        window.addEventListener('resize', function(){ resize(); if (reduced) frame(performance.now()); });
+        window.addEventListener('scroll', function(){ if (reduced) frame(performance.now()); }, { passive:true });
         resize();
-        if (reduced) frame(performance.now());
-        else requestAnimationFrame(frame);
+        if (reduced) frame(performance.now()); else requestAnimationFrame(frame);
     })();
     </script>
 </body>
